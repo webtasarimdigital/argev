@@ -3,17 +3,18 @@ import './globals.css';
 import { SiteLayoutWrapper } from '@/components/layout/SiteLayoutWrapper';
 
 export const metadata: Metadata = {
-  title: 'ARGEV Yapı — Düzce Çelik Ev, Çelik Villa ve Depreme Dayanıklı Çelik Mimarisi',
+  title: 'ARGEV Yapı — Düzce Hafif Çelik Ev, Ağır Çelik Ev, Konteyner Ev ve Garaj',
   description:
-    'Düzce ve Batı Karadeniz genelinde hafif çelik ev, ağır çelik ev, lüks çelik villa, çelik garaj ve ferforje imalatı. 1. derece deprem dayanımı, A+ taşyünü yalıtım ve 45 günde anahtar teslim kurulum.',
+    'Düzce ve Batı Karadeniz genelinde hafif çelik ev, ağır çelik ev, konteyner ev ve çelik garaj imalatı. 1. derece deprem dayanımı, A+ taşyünü yalıtım ve hızlı anahtar teslim kurulum.',
   keywords: [
     'Düzce Çelik Ev',
     'Düzce Hafif Çelik Ev',
     'Düzce Ağır Çelik Ev',
-    'Düzce Çelik Villa',
+    'Düzce Konteyner Ev',
+    'Düzce Çelik Garaj',
     'Batı Karadeniz Çelik Ev',
     'Bolu Çelik Ev',
-    'Sakarya Çelik Villa',
+    'Sakarya Çelik Ev',
     'Depreme Dayanıklı Çelik Ev',
     'ARGEV Yapı',
     'Çelik Ev Fiyat Hesaplama',
@@ -35,8 +36,8 @@ export const metadata: Metadata = {
     google: 'dGsO2BgfvjDEPvZtTRGqQX1hAw5AtoI12iOvjDxjjXA',
   },
   openGraph: {
-    title: 'ARGEV Yapı — Güvenli Çelik Mimarisi & Fiyat Hesaplayıcı',
-    description: 'Düzce ve Batı Karadeniz için depreme tam dayanıklı hafif ve ağır çelik evler, çelik villalar. Şeffaf teklif hesaplama.',
+    title: 'ARGEV Yapı — Hafif Çelik, Ağır Çelik, Konteyner Ev & Fiyat Hesaplayıcı',
+    description: 'Düzce ve Batı Karadeniz için depreme tam dayanıklı hafif ve ağır çelik evler, konteyner evler ve çelik garajlar. Şeffaf teklif hesaplama.',
     url: 'https://argevyapi.com',
     siteName: 'ARGEV Yapı',
     images: [
@@ -67,7 +68,7 @@ export default function RootLayout({
     '@context': 'https://schema.org',
     '@type': 'GeneralContractor',
     name: 'ARGEV Yapı ve Çelik Teknolojileri',
-    description: 'Düzce ve Batı Karadeniz genelinde hafif ve ağır çelik ev, çelik villa ve çelik garaj inşaatı.',
+    description: 'Düzce ve Batı Karadeniz genelinde hafif çelik ev, ağır çelik ev, konteyner ev ve çelik garaj inşaatı.',
     url: 'https://argevyapi.com',
     logo: 'https://argevyapi.com/logo.png',
     image: 'https://argevyapi.com/logo.png',

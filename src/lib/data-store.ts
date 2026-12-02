@@ -114,6 +114,7 @@ function mapServiceRow(row: any, fallback?: Service): Service {
     featuredImage: (fallback?.featuredImage && fallback.featuredImage.startsWith('/'))
       ? fallback.featuredImage
       : (row.featured_image || row.featuredImage || fallback?.featuredImage || ''),
+    structureImage: fallback?.structureImage || fallback?.featuredImage || row.featured_image || '',
     baseM2Price: Number(row.base_m2_price ?? row.baseM2Price ?? fallback?.baseM2Price ?? 0),
     minM2: Number(row.min_m2 ?? row.minM2 ?? fallback?.minM2 ?? 40),
     maxM2: Number(row.max_m2 ?? row.maxM2 ?? fallback?.maxM2 ?? 500),
@@ -183,16 +184,22 @@ function mapLeadRow(row: any, quote?: QuoteCalculationResult): Lead {
 export const DataStore = {
   // Services
   async getServices(): Promise<Service[]> {
-    const memory = getMemoryStore().services;
+    const memory = getMemoryStore().services.filter((s) => s.isActive);
     const supabase = createAdminClient();
     if (supabase) {
       try {
-        const { data, error } = await supabase.from('services').select('*').order('display_order');
+        const { data, error } = await supabase
+          .from('services')
+          .select('*')
+          .eq('is_active', true)
+          .order('display_order');
         if (!error && data && data.length > 0) {
-          return data.map((row) => {
-            const fb = memory.find((m) => m.slug === row.slug);
-            return mapServiceRow(row, fb);
-          });
+          return data
+            .map((row) => {
+              const fb = memory.find((m) => m.slug === row.slug);
+              return mapServiceRow(row, fb);
+            })
+            .filter((s) => s.isActive);
         }
       } catch (err) {
         console.warn('Supabase fetch services failed, falling back to local store:', err);

@@ -125,6 +125,48 @@ export default async function ServiceDetailPage({ params }: PageProps) {
           </div>
         </div>
 
+        {/* Structural Steel Example Section */}
+        {service.structureImage && (
+          <div className="mb-16 luxury-card p-6 sm:p-8 rounded-3xl grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+            <div className="lg:col-span-6 relative h-64 sm:h-80 rounded-2xl overflow-hidden bg-navy-dark shadow-md">
+              <img
+                src={service.structureImage}
+                alt={`${service.name} Örnek Yapı ve Çelik İskelet`}
+                className="w-full h-full object-cover"
+              />
+              <span className="absolute top-3 left-3 text-[11px] font-bold uppercase tracking-wider text-white bg-navy-dark/85 backdrop-blur-sm px-3 py-1 rounded-full border border-white/15">
+                Gerçek Şantiye / Yapı Örneği
+              </span>
+            </div>
+            <div className="lg:col-span-6 space-y-3">
+              <span className="text-xs uppercase font-bold tracking-widest text-bronze block">
+                TAŞIYICI SİSTEM MİMARİSİ
+              </span>
+              <h2 className="text-2xl font-serif font-bold text-navy-dark">
+                {service.name} Yapısal Görünümü Nasıl Olur?
+              </h2>
+              <p className="text-sm text-gray-600 leading-relaxed font-light">
+                {service.slug === 'agir-celik-ev'
+                  ? 'Ağır çelik yapılarda sıcak haddelenmiş IPE ve HEA çelik kolon-kirişler, çapraz rüzgar stabilite gergileri ve bulonlu birleşim elemanları kullanılır. Geniş açıklıkları kolonsuz geçerek yüksek deprem mukavemeti sağlar.'
+                  : service.slug === 'konteyner-ev'
+                  ? 'Konteyner evlerimiz güçlendirilmiş çelik kutu profil alt-üst şasi, yüksek yalıtımlı sandviç panel duvar ve çatı sistemleriyle fabrikada hazırlanır ve sahaya kuruluma hazır şekilde teslim edilir.'
+                  : service.slug === 'celik-garaj'
+                  ? 'Galvanizli taşıyıcı çelik karkas ve kar-rüzgar yüküne uygun çatı makaslarıyla araçlarınız ve ekipmanlarınız için dört mevsim tam koruma sağlar.'
+                  : 'Hafif çelik yapılarda fabrikasyon soğuk şekillendirilmiş 275 gr/m² galvanizli çelik profiller ve çatı makasları milimetrik hassasiyetle üretilir, şantiyede somun-cıvata bağlantısıyla kurulur.'}
+              </p>
+              <div className="pt-2">
+                <Link
+                  href={`/fiyat-hesaplama/${service.slug}`}
+                  className="inline-flex items-center gap-2 text-xs font-bold text-bronze hover:text-navy transition-colors"
+                >
+                  <span>Bu yapı tipi için fiyat hesaplamaya geç</span>
+                  <ArrowRight className="w-3.5 h-3.5" />
+                </Link>
+              </div>
+            </div>
+          </div>
+        )}
+
         {/* Packages Comparison Table */}
         <div className="mb-20">
           <div className="text-center max-w-2xl mx-auto mb-12">

@@ -29,6 +29,7 @@ import {
   Building2,
   Sparkles,
   X,
+  Eye,
 } from 'lucide-react';
 
 interface CalculatorWizardProps {
@@ -102,6 +103,7 @@ export function CalculatorWizard({
   });
   const [formError, setFormError] = useState<string | null>(null);
   const [isMobileModalOpen, setIsMobileModalOpen] = useState(false);
+  const [isStructureLightboxOpen, setIsStructureLightboxOpen] = useState(false);
 
   // Find currently selected service object
   const currentService = useMemo(() => {
@@ -112,10 +114,46 @@ export function CalculatorWizard({
         slug: 'hafif-celik-ev',
         name: 'Hafif Çelik Ev',
         baseM2Price: 16500,
+        featuredImage: '/hafif-celik-ev.jpg',
+        structureImage: '/ornek-hafif-celik.jpg',
         packages: [],
       }
     );
   }, [services, selections.service_slug]);
+
+  const structureVisualInfo = useMemo(() => {
+    const slug = currentService.slug;
+    if (slug === 'agir-celik-ev') {
+      return {
+        image: currentService.structureImage || '/ornek-agir-celik.jpg',
+        badge: 'Ağır Çelik Karkas Örneği',
+        title: 'Ağır Çelik Taşıyıcı Sistem Görünümü',
+        desc: 'Sıcak haddelenmiş IPE / HEA ağır çelik kolon-kiriş profilleri, çapraz rüzgar gergileri ve cıvatalı-bulonlu birleşim.',
+      };
+    }
+    if (slug === 'konteyner-ev') {
+      return {
+        image: currentService.structureImage || '/ornek-konteyner-ev.jpg',
+        badge: 'Konteyner Ev Örneği',
+        title: 'Modüler Konteyner Ev Görünümü',
+        desc: 'Kutu profil güçlendirilmiş şasi, yüksek yalıtımlı sandviç panel cephe ve çoklu modül birleşimli yaşam alanı.',
+      };
+    }
+    if (slug === 'celik-garaj') {
+      return {
+        image: currentService.structureImage || '/celik-garaj-sundurma.jpg',
+        badge: 'Çelik Garaj Örneği',
+        title: 'Garaj Çelik Konstrüksiyon Görünümü',
+        desc: 'Kar ve rüzgar yüküne karşı hesaplanmış galvanizli çelik garaj taşıyıcı sistemi ve panel kaplama.',
+      };
+    }
+    return {
+      image: currentService.structureImage || '/ornek-hafif-celik.jpg',
+      badge: 'Hafif Çelik İskelet Örneği',
+      title: 'Hafif Çelik Taşıyıcı Sistem Görünümü',
+      desc: 'CNC roll-form galvanizli çelik profiller, çapraz destekler ve yüksek rijitlikli çatı konstrüksiyonu.',
+    };
+  }, [currentService]);
 
   // Recalculate quote on server whenever selections change
   const runCalculation = async () => {
@@ -401,15 +439,41 @@ export function CalculatorWizard({
           {/* Focused Step Card */}
           {!isReviewStep && currentStep && (
             <div className="luxury-card p-5 sm:p-7 rounded-2xl shadow-card">
-          <div className="mb-4">
-            <span className="text-[11px] uppercase font-bold tracking-wider text-bronze">
-              {currentService.name} İÇİN ÖZELLEŞTİRME
-            </span>
-            <h2 className="text-lg sm:text-xl font-serif font-bold text-navy-dark mt-0.5">
-              {currentStep.title}
-            </h2>
-            {currentStep.subtitle && (
-              <p className="text-xs text-gray-500 mt-0.5">{currentStep.subtitle}</p>
+          <div className="mb-4 flex items-start justify-between gap-3">
+            <div>
+              <span className="text-[11px] uppercase font-bold tracking-wider text-bronze">
+                {currentService.name} İÇİN ÖZELLEŞTİRME
+              </span>
+              <h2 className="text-lg sm:text-xl font-serif font-bold text-navy-dark mt-0.5">
+                {currentStep.title}
+              </h2>
+              {currentStep.subtitle && (
+                <p className="text-xs text-gray-500 mt-0.5">{currentStep.subtitle}</p>
+              )}
+            </div>
+
+            {currentStepIndex > 0 && (
+              <button
+                type="button"
+                onClick={() => setIsStructureLightboxOpen(true)}
+                className="shrink-0 group flex items-center gap-2 p-1.5 pr-2.5 rounded-xl bg-warm-white border border-warm-border hover:border-bronze transition-all text-left shadow-sm"
+                title="Seçili yapının örnek çelik konstrüksiyon fotoğrafını büyüt"
+              >
+                <img
+                  src={structureVisualInfo.image}
+                  alt={structureVisualInfo.title}
+                  className="w-12 h-9 sm:w-14 sm:h-10 rounded-lg object-cover shrink-0 bg-navy-dark"
+                />
+                <div className="hidden sm:block">
+                  <span className="text-[9px] font-bold uppercase tracking-wider text-bronze block">
+                    Örnek Yapı
+                  </span>
+                  <span className="text-[11px] font-semibold text-navy-dark flex items-center gap-1 group-hover:text-bronze">
+                    <Eye className="w-3 h-3" />
+                    <span>İncele</span>
+                  </span>
+                </div>
+              </button>
             )}
           </div>
 
@@ -448,9 +512,23 @@ export function CalculatorWizard({
 
                   {/* Field Type: image_radio */}
                   {field.fieldType === 'image_radio' && field.options && (
-                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 mt-2">
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5 mt-2">
                       {field.options.map((opt) => {
                         const isSelected = selections[field.fieldKey] === opt.optionKey;
+                        const serviceImgFallback =
+                          opt.optionKey === 'agir-celik-ev'
+                            ? '/ornek-agir-celik.jpg'
+                            : opt.optionKey === 'hafif-celik-ev'
+                            ? '/ornek-hafif-celik.jpg'
+                            : opt.optionKey === 'konteyner-ev'
+                            ? '/ornek-konteyner-ev.jpg'
+                            : opt.optionKey === 'celik-garaj'
+                            ? '/celik-garaj-sundurma.jpg'
+                            : undefined;
+                        const cardImg =
+                          opt.imageUrl ||
+                          (field.fieldKey === 'service_slug' ? serviceImgFallback : undefined);
+
                         return (
                           <div
                             key={opt.id}
@@ -460,38 +538,54 @@ export function CalculatorWizard({
                                 goToStep(1);
                               }
                             }}
-                            className={`p-4 rounded-xl cursor-pointer border-2 transition-all flex flex-col justify-between ${
+                            className={`rounded-xl cursor-pointer border-2 transition-all flex flex-col justify-between overflow-hidden group ${
                               isSelected
                                 ? 'border-bronze bg-amber-50/20 shadow-sm'
-                                : 'border-gray-200 hover:border-gray-300 bg-white'
+                                : 'border-gray-200 hover:border-bronze/60 bg-white'
                             }`}
                           >
-                            <div className="flex items-start justify-between gap-2">
-                              <div>
-                                <div className="font-semibold text-sm text-navy-dark flex items-center gap-1.5">
-                                  <span>{opt.label}</span>
-                                </div>
-                                {opt.description && (
-                                  <p className="text-xs text-gray-500 mt-1 leading-relaxed">
-                                    {opt.description}
-                                  </p>
-                                )}
+                            {cardImg && (
+                              <div className="relative h-36 sm:h-40 w-full bg-navy-dark overflow-hidden">
+                                <img
+                                  src={cardImg}
+                                  alt={opt.label}
+                                  className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                                />
+                                <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent" />
+                                <span className="absolute bottom-2.5 left-3 text-[10px] font-bold uppercase tracking-wider text-white bg-navy-dark/80 backdrop-blur-sm px-2 py-0.5 rounded border border-white/15">
+                                  Örnek Çelik Yapı
+                                </span>
                               </div>
-                              <div
-                                className={`w-5 h-5 rounded-full border flex items-center justify-center shrink-0 ${
-                                  isSelected
-                                    ? 'border-bronze bg-bronze text-white'
-                                    : 'border-gray-300'
-                                }`}
-                              >
-                                {isSelected && <Check className="w-3 h-3" />}
-                              </div>
-                            </div>
-                            {opt.badge && (
-                              <span className="self-start mt-3 text-[10px] font-bold px-2 py-0.5 rounded bg-bronze/10 text-bronze uppercase tracking-wider">
-                                {opt.badge}
-                              </span>
                             )}
+
+                            <div className="p-4 flex-1 flex flex-col justify-between">
+                              <div className="flex items-start justify-between gap-2">
+                                <div>
+                                  <div className="font-semibold text-sm text-navy-dark flex items-center gap-1.5">
+                                    <span>{opt.label}</span>
+                                  </div>
+                                  {opt.description && (
+                                    <p className="text-xs text-gray-500 mt-1 leading-relaxed">
+                                      {opt.description}
+                                    </p>
+                                  )}
+                                </div>
+                                <div
+                                  className={`w-5 h-5 rounded-full border flex items-center justify-center shrink-0 ${
+                                    isSelected
+                                      ? 'border-bronze bg-bronze text-white'
+                                      : 'border-gray-300'
+                                  }`}
+                                >
+                                  {isSelected && <Check className="w-3 h-3" />}
+                                </div>
+                              </div>
+                              {opt.badge && (
+                                <span className="self-start mt-3 text-[10px] font-bold px-2 py-0.5 rounded bg-bronze/10 text-bronze uppercase tracking-wider">
+                                  {opt.badge}
+                                </span>
+                              )}
+                            </div>
                           </div>
                         );
                       })}
@@ -1056,6 +1150,38 @@ export function CalculatorWizard({
             </div>
           </div>
         </div>
+
+        {/* Seçilen Yapı Örneği (Tahmini Maliyet Özeti altında, mobilde özeti aşağı itmez) */}
+        <div className="bg-white rounded-2xl border border-warm-border shadow-card overflow-hidden">
+          <div
+            onClick={() => setIsStructureLightboxOpen(true)}
+            className="relative h-44 w-full bg-navy-dark cursor-pointer group overflow-hidden"
+          >
+            <img
+              src={structureVisualInfo.image}
+              alt={structureVisualInfo.title}
+              className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+            />
+            <div className="absolute inset-0 bg-gradient-to-t from-navy-dark/85 via-navy-dark/20 to-transparent" />
+            <span className="absolute top-3 left-3 text-[10px] font-bold uppercase tracking-wider text-white bg-navy-dark/85 backdrop-blur-sm px-2.5 py-1 rounded-full border border-white/15">
+              {structureVisualInfo.badge}
+            </span>
+            <span className="absolute top-3 right-3 text-[10px] font-semibold text-white bg-bronze/90 px-2.5 py-1 rounded-full flex items-center gap-1 shadow">
+              <Eye className="w-3 h-3" />
+              <span>Büyüt</span>
+            </span>
+            <div className="absolute bottom-3 left-3.5 right-3.5">
+              <h4 className="text-sm font-serif font-bold text-white leading-snug">
+                {structureVisualInfo.title}
+              </h4>
+            </div>
+          </div>
+          <div className="p-4">
+            <p className="text-xs text-gray-600 leading-relaxed">
+              {structureVisualInfo.desc}
+            </p>
+          </div>
+        </div>
       </div>
     </div>
 
@@ -1191,6 +1317,56 @@ export function CalculatorWizard({
             >
               <FileText className="w-4 h-4 text-[#D4560A]" />
               <span>Teklifi Oluştur & Kaydet</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    )}
+
+    {/* Structure Preview Lightbox Modal */}
+    {isStructureLightboxOpen && (
+      <div
+        onClick={() => setIsStructureLightboxOpen(false)}
+        className="fixed inset-0 z-50 bg-black/85 backdrop-blur-sm flex items-center justify-center p-4 animate-fadeIn"
+      >
+        <div
+          onClick={(e) => e.stopPropagation()}
+          className="bg-slate-900 border border-slate-800 max-w-3xl w-full rounded-3xl overflow-hidden shadow-2xl text-white"
+        >
+          <div className="flex items-center justify-between px-5 py-4 border-b border-slate-800">
+            <div>
+              <span className="text-[10px] font-bold uppercase tracking-widest text-[#D4560A] block">
+                {structureVisualInfo.badge}
+              </span>
+              <h3 className="text-base sm:text-lg font-serif font-bold text-white">
+                {structureVisualInfo.title}
+              </h3>
+            </div>
+            <button
+              type="button"
+              onClick={() => setIsStructureLightboxOpen(false)}
+              className="p-2 rounded-xl bg-slate-800 text-slate-300 hover:text-white"
+            >
+              <X className="w-5 h-5" />
+            </button>
+          </div>
+          <div className="bg-black max-h-[65vh] overflow-hidden flex items-center justify-center">
+            <img
+              src={structureVisualInfo.image}
+              alt={structureVisualInfo.title}
+              className="w-full h-auto max-h-[65vh] object-contain"
+            />
+          </div>
+          <div className="p-4 sm:p-5 bg-slate-950 border-t border-slate-800 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <p className="text-xs text-slate-300 leading-relaxed">
+              {structureVisualInfo.desc}
+            </p>
+            <button
+              type="button"
+              onClick={() => setIsStructureLightboxOpen(false)}
+              className="px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-xs font-semibold text-white shrink-0"
+            >
+              Kapat
             </button>
           </div>
         </div>

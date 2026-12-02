@@ -200,7 +200,7 @@ describe('ARGEV Yapı — Fiyatlandırma Motoru ve 12 Başarı Testi', () => {
 
     // Garaj baz m² 9500 ₺ * 40 = 380,000 ₺
     expect(garajResult.basePrice).toBe(380000);
-    expect(garajResult.serviceName).toBe('Çelik Garaj & Sundurma');
+    expect(garajResult.serviceName).toBe('Garaj');
   });
 
   // 8. Bilinmeyen/keşif gerektiren kalemde sahte kesin fiyat verilmez (quote_only)

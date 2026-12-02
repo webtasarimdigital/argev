@@ -85,6 +85,8 @@ export default function AdminHesaplayiciEditorPage() {
         return <Home className="w-4 h-4" />;
       case 'agir-celik-ev':
         return <Building className="w-4 h-4" />;
+      case 'konteyner-ev':
+        return <Layers className="w-4 h-4" />;
       case 'celik-villa':
         return <Castle className="w-4 h-4" />;
       case 'agir-celik-villa':

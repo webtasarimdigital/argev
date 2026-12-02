@@ -72,7 +72,7 @@ export default async function AdminDashboardPage() {
             <Layers className="w-4 h-4 text-purple-400" />
           </div>
           <span className="text-2xl font-bold font-serif text-white">{services.length}</span>
-          <span className="text-[10px] text-slate-400 block mt-1">Hafif/Ağır Çelik & Villa</span>
+          <span className="text-[10px] text-slate-400 block mt-1">Hafif/Ağır Çelik, Konteyner & Garaj</span>
         </div>
       </div>
 

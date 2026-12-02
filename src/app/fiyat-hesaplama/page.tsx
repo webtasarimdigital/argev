@@ -7,7 +7,7 @@ import { ShieldCheck, Info } from 'lucide-react';
 export const metadata: Metadata = {
   title: 'Çelik Ev Fiyat Hesaplama Sihirbazı — ARGEV Yapı',
   description:
-    'Hafif çelik ev, ağır çelik ev, çelik villa ve çelik garaj için şeffaf fiyat hesaplayıcı. Serbest m², paket seçenekleri ve detaylı maliyet dökümü.',
+    'Hafif çelik ev, ağır çelik ev, konteyner ev ve garaj için şeffaf fiyat hesaplayıcı. Serbest m², paket seçenekleri ve detaylı maliyet dökümü.',
 };
 
 export const dynamic = 'force-dynamic';

@@ -42,7 +42,7 @@ export function Footer() {
             </Link>
 
             <p className="text-sm leading-relaxed text-gray-400 pr-4">
-              Düzce ve Batı Karadeniz genelinde depreme tam dayanıklı hafif çelik ve ağır çelik villalar, konutlar, endüstriyel garajlar ve ferforje sanatını en yüksek mühendislik disipliniyle hayata geçiriyoruz.
+              Düzce ve Batı Karadeniz genelinde depreme tam dayanıklı hafif çelik ev, ağır çelik ev, modüler konteyner ev ve çelik garaj yapılarını en yüksek mühendislik disipliniyle hayata geçiriyoruz.
             </p>
 
             <div className="flex items-center gap-3 pt-2">
@@ -89,23 +89,13 @@ export function Footer() {
                 </Link>
               </li>
               <li>
-                <Link href="/hizmetler/celik-villa" className="hover:text-white transition-colors">
-                  Çelik Villa
-                </Link>
-              </li>
-              <li>
-                <Link href="/hizmetler/agir-celik-villa" className="hover:text-white transition-colors">
-                  Ağır Çelik Villa
+                <Link href="/hizmetler/konteyner-ev" className="hover:text-white transition-colors">
+                  Konteyner Ev
                 </Link>
               </li>
               <li>
                 <Link href="/hizmetler/celik-garaj" className="hover:text-white transition-colors">
-                  Çelik Garaj & Sundurma
-                </Link>
-              </li>
-              <li>
-                <Link href="/hizmetler/ferforje" className="hover:text-white transition-colors">
-                  Ferforje & Bahçe Kapısı
+                  Garaj
                 </Link>
               </li>
             </ul>

@@ -8,7 +8,7 @@ import { Clock, Calculator, ArrowRight, ShieldCheck, Check } from 'lucide-react'
 export const metadata: Metadata = {
   title: 'Çelik Yapı Hizmetlerimiz — ARGEV Yapı Düzce',
   description:
-    'Hafif çelik ev, ağır çelik ev, çelik villa, ağır çelik villa, çelik garaj ve ferforje imalatı. Depreme dayanıklı kalıcı yapılar.',
+    'Hafif çelik ev, ağır çelik ev, konteyner ev ve garaj imalatı. Depreme dayanıklı kalıcı çelik yapılar.',
 };
 
 export const dynamic = 'force-dynamic';
@@ -53,6 +53,18 @@ export default async function HizmetlerPage() {
                     alt={srv.name}
                     className="w-full h-full object-cover"
                   />
+                  {srv.structureImage && srv.structureImage !== srv.featuredImage && (
+                    <div className="absolute bottom-4 left-4 w-28 sm:w-32 rounded-xl overflow-hidden border-2 border-white/90 shadow-lg bg-navy-dark">
+                      <img
+                        src={srv.structureImage}
+                        alt={`${srv.name} Örnek Çelik Yapı`}
+                        className="w-full h-16 sm:h-20 object-cover"
+                      />
+                      <span className="block bg-navy-dark/90 text-[9px] text-center text-white font-semibold py-0.5 uppercase tracking-wider">
+                        Çelik İskelet
+                      </span>
+                    </div>
+                  )}
                   <div className="absolute top-4 left-4 bg-navy-dark/90 backdrop-blur-md px-3.5 py-1.5 rounded-full text-xs font-semibold text-warm-white flex items-center gap-1.5 shadow-md">
                     <Clock className="w-3.5 h-3.5 text-bronze" />
                     <span>Ortalama {srv.defaultTurnaroundDays} Günde Teslim</span>

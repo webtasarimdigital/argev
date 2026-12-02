@@ -122,6 +122,7 @@ export interface Service {
   description: string;
   iconName: string;
   featuredImage: string;
+  structureImage?: string;
   pricingType: 'm2' | 'linear_meter' | 'piece' | 'custom';
   baseM2Price: number;
   minM2: number;
